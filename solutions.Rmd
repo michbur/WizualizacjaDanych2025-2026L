@@ -45,9 +45,9 @@ Statystyki:    
 ```{r, fig.height=8}
 group_by(dat, age, voivodeship) %>% 
   summarise(mean = mean(count)) %>% 
-  ggplot(aes(x = age, y = mean, fill = voivodeship)) +
+  ggplot(aes(x = age, y = mean)) +
   geom_col(position = "dodge") +
-  facet_wrap(~ voivodeship)
+  facet_wrap(~ voivodeship) +
   ggtitle("Po poprawkach") 
 ```
 
@@ -146,7 +146,7 @@ group_by(dat, month, year, voivodeship) %>%
   geom_point() +
   geom_line() +
   scale_x_continuous("Month", breaks = 1L:6*2) +
-  facet_wrap(~ year) +
+  facet_wrap(~ year, nrow = 1) +
   ggtitle("Liczba uzyskanych praw jazdy w województwie mazowieckim", "Po poprawkach")
 ```
 
